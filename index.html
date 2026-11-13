@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f4">
+  <title>Student Registration | Erkab Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page">
+    <aside class="visual" aria-label="Erkab Academy">
+      <a class="brand" href="#registration" aria-label="Erkab Academy home">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span>ERKAB ACADEMY</span>
+      </a>
+      <div class="visual-copy">
+        <p class="eyebrow">A new chapter starts here</p>
+        <h1>Make room for what’s next.</h1>
+        <p>Join a community built around curiosity, ambition, and the work you want to do.</p>
+      </div>
+      <div class="visual-footer">
+        <span>Student Services</span>
+        <span>Admissions · 2026</span>
+      </div>
+    </aside>
+
+    <section class="content" id="registration" aria-labelledby="page-title">
+      <div class="form-wrap">
+        <div class="form-topline">
+          <span class="step"><span class="step-mark" aria-hidden="true"></span> STUDENT ENROLLMENT</span>
+          <a href="mailto:admissions@erkab.edu">Need help?</a>
+        </div>
+
+        <div id="registration-view">
+          <h2 id="page-title">Create your student profile</h2>
+          <p class="intro">Add your details to begin your registration.</p>
+          <form id="registration-form" novalidate>
+            <div class="form-grid">
+              <div class="field field-wide">
+                <label for="full-name">Full name <span class="required" aria-hidden="true">*</span></label>
+                <input id="full-name" name="fullName" type="text" autocomplete="name" placeholder="As shown on your official documents" required maxlength="100">
+              </div>
+              <div class="field">
+                <label for="email">Email address <span class="required" aria-hidden="true">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="254">
+              </div>
+              <div class="field">
+                <label for="phone">Phone number <span class="required" aria-hidden="true">*</span></label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+1 555 000 0000" required maxlength="30">
+              </div>
+              <div class="field">
+                <label for="student-id">Student ID <span class="required" aria-hidden="true">*</span></label>
+                <input id="student-id" name="studentId" type="text" placeholder="Your assigned ID" required maxlength="30">
+              </div>
+              <div class="field">
+                <label for="program">Program of interest <span class="required" aria-hidden="true">*</span></label>
+                <select id="program" name="program" required>
+                  <option value="" disabled selected>Select a program</option>
+                  <option>Business &amp; Management</option>
+                  <option>Computer Science</option>
+                  <option>Education</option>
+                  <option>Engineering</option>
+                  <option>Health Sciences</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field field-wide">
+                <label for="start-term">Intended start term <span class="required" aria-hidden="true">*</span></label>
+                <select id="start-term" name="startTerm" required>
+                  <option value="" disabled selected>Select a start term</option>
+                  <option>Fall 2026</option>
+                  <option>Spring 2027</option>
+                  <option>Fall 2027</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="consent">
+              <input id="consent" name="consent" type="checkbox" required>
+              <label for="consent">I confirm these details are accurate and agree to be contacted about my registration.</label>
+            </div>
+
+            <button class="submit" type="submit">
+              Submit registration
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <p class="privacy">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 19 6v5c0 4.7-3 8-7 10-4-2-7-5.3-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              This demo keeps your registration in this browser only. It is not sent to Erkab Academy.
+            </p>
+            <p class="message" id="form-message" role="alert" hidden></p>
+          </form>
+        </div>
+
+        <div class="success" id="success-view" aria-live="polite" hidden>
+          <div class="success-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <p class="eyebrow">Registration received</p>
+          <h2 id="success-title">You’re on your way.</h2>
+          <p class="intro" id="success-copy">Your student profile has been saved in this browser.</p>
+          <div class="reference">YOUR REGISTRATION REFERENCE<strong id="reference-number"></strong></div>
+          <button class="secondary" id="register-another" type="button">Register another student</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

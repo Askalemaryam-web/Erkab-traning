@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f6f3">
+  <title>Convo - Messages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <aside class="sidebar" aria-label="Chats and contacts">
+      <header class="sidebar-header">
+        <a class="brand" href="#messages-title" aria-label="Convo home">
+          <span class="brand-mark" aria-hidden="true">c</span>
+          <span>convo<span class="brand-period">.</span></span>
+        </a>
+        <button class="icon-button new-chat-button" id="new-chat-open" type="button" aria-label="Start a new chat" title="Start a new chat">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <div class="sidebar-heading">
+        <div>
+          <p class="eyebrow">Your space</p>
+          <h1 id="messages-title">Messages</h1>
+        </div>
+        <span class="total-count" id="conversation-count" aria-label="Conversation count">0</span>
+      </div>
+
+      <label class="search-box" for="chat-search">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.7"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <input id="chat-search" type="search" placeholder="Search conversations" autocomplete="off">
+        <kbd>⌘ K</kbd>
+      </label>
+
+      <div class="filter-tabs" role="group" aria-label="Filter conversations">
+        <button class="filter-tab is-active" type="button" data-filter="all" aria-pressed="true">All <span id="all-count">0</span></button>
+        <button class="filter-tab" type="button" data-filter="unread" aria-pressed="false">Unread <span id="unread-count">0</span></button>
+      </div>
+
+      <div class="conversation-list" id="conversation-list" role="list" aria-label="Conversations"></div>
+
+      <footer class="sidebar-footer">
+        <img class="self-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=96&h=96&q=80" alt="" onerror="this.hidden=true">
+        <div class="self-copy">
+          <strong>Alex Morgan</strong>
+          <span><i class="presence-dot"></i> Available</span>
+        </div>
+      </footer>
+    </aside>
+
+    <section class="chat-panel" aria-label="Conversation">
+      <header class="chat-header" id="chat-header">
+        <button class="icon-button back-button" id="back-to-chats" type="button" aria-label="Back to conversations" title="Back to conversations">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="header-person" id="header-person"></div>
+        <div class="header-actions">
+          <span class="connection-label"><i class="presence-dot"></i> Local demo · no live connection</span>
+        </div>
+      </header>
+
+      <div class="message-scroll" id="message-scroll" aria-live="polite">
+        <div class="message-content">
+          <div class="conversation-intro" id="conversation-intro"></div>
+          <div class="date-divider"><span>Today</span></div>
+          <div class="messages-list" id="messages-list"></div>
+        </div>
+      </div>
+
+      <form class="composer" id="message-form">
+        <label class="sr-only" for="message-input">Write a message</label>
+        <textarea id="message-input" name="message" rows="1" placeholder="Write a message..." maxlength="2000" required></textarea>
+        <div class="composer-bottom">
+          <span class="composer-hint"><kbd>Enter</kbd> to send <span class="hint-divider">·</span> <kbd>Shift + Enter</kbd> for a new line</span>
+          <div class="composer-actions">
+            <button class="icon-button emoji-button" id="emoji-toggle" type="button" aria-label="Add an emoji" title="Add an emoji">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6"/><path d="M8.5 14.2s1.2 2 3.5 2 3.5-2 3.5-2M9 9.5h.01M15 9.5h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            </button>
+            <button class="send-button" type="submit" aria-label="Send message">
+              <span>Send</span>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m21 3-7.2 18-3.5-7.3L3 10.2 21 3Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.3 13.7 15 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="emoji-picker" id="emoji-picker" aria-label="Choose an emoji" hidden>
+          <button type="button" aria-label="Smiling face">😊</button>
+          <button type="button" aria-label="Heart">❤️</button>
+          <button type="button" aria-label="Thumbs up">👍</button>
+          <button type="button" aria-label="Party popper">🎉</button>
+          <button type="button" aria-label="Waving hand">👋</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <dialog class="new-chat-dialog" id="new-chat-dialog" aria-labelledby="new-chat-title">
+    <form class="new-chat-form" id="new-chat-form" method="dialog">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">Say hello</p>
+          <h2 id="new-chat-title">Start a conversation</h2>
+        </div>
+        <button class="icon-button" id="new-chat-close" type="button" aria-label="Close dialog" title="Close">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <label for="new-chat-name">Name</label>
+      <input id="new-chat-name" name="name" type="text" placeholder="Who would you like to message?" maxlength="60" required>
+      <p class="dialog-note">This creates a local demo conversation on this device.</p>
+      <div class="dialog-actions">
+        <button class="text-button" id="new-chat-cancel" type="button">Cancel</button>
+        <button class="send-button" type="submit"><span>Start chat</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
